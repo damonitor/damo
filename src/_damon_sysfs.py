@@ -133,18 +133,19 @@ def write_filter_dir(dir_path, filter_):
         # addr/target are merged in 6.6-rc1
         return err
 
-    if filter_.allow is True:
-        if os.path.isfile(os.path.join(dir_path, 'allow')):
-            err = _damo_fs.write_file(os.path.join(dir_path, 'allow'),
-                                      'Y' if filter_.allow else 'N')
-        # pass file has renamed to allow during development
-        elif os.path.isfile(os.path.join(dir_path, 'pass')):
-            err = _damo_fs.write_file(os.path.join(dir_path, 'pass'),
-                                      'Y' if filter_.allow else 'N')
-        else:
-            return 'kernel is not supporting allow_filter'
-        if err is not None:
-            return err
+    # write 'N' for reject filters, too.  The file may have 'Y' from the
+    # previous use of the directory.
+    if os.path.isfile(os.path.join(dir_path, 'allow')):
+        err = _damo_fs.write_file(os.path.join(dir_path, 'allow'),
+                                  'Y' if filter_.allow else 'N')
+    # pass file has renamed to allow during development
+    elif os.path.isfile(os.path.join(dir_path, 'pass')):
+        err = _damo_fs.write_file(os.path.join(dir_path, 'pass'),
+                                  'Y' if filter_.allow else 'N')
+    elif filter_.allow is True:
+        return 'kernel is not supporting allow_filter'
+    if err is not None:
+        return err
 
     if filter_.memcg_path is not None:
         err = _damo_fs.write_file(
