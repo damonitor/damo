@@ -1024,6 +1024,12 @@ def files_content_to_damos_filter(files_content):
                 _damo_fmt_str.text_to_nr(x)
                 for x in [files_content['min'], files_content['max']]]
 
+    age_ms_range = None
+    if ftype == _damon.damos_filter_type_age_ms:
+        age_ms_range = [
+                _damo_fmt_str.text_to_ms(x.strip())
+                for x in [files_content['min'], files_content['max']]]
+
     return _damon.DamosFilter(
         files_content['type'].strip(),
         files_content['matching'].strip(),
@@ -1036,7 +1042,8 @@ def files_content_to_damos_filter(files_content):
         files_content['damon_target_idx']
         if 'damon_target_idx' in files_content else None,
         hugepage_size=hugepage_size,
-        probe_hits_wsum_range=probe_hits_wsum_range)
+        probe_hits_wsum_range=probe_hits_wsum_range,
+        age_ms_range=age_ms_range)
 
 def files_content_to_damos_filters(scheme_files_content):
     filters = []
