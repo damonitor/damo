@@ -51,6 +51,16 @@
 - Add a test for 'damo report trace'
 - Unify traceevent handling in damo_report_trace and _damo_records.
 - Define and use simple Region for records.
+- kdamod command
+  - for controlling kdamonds
+    - damo kdamond status
+    - damo kdamond start
+    - damo kdamond stop
+- attr_report command
+  - for controlling attribute report system
+    - damo attr_report enable user_report
+    - damo attr_report submit user_report --addr 4G 4.1G --repeat 5 --delay 5ms
+    - damo attr_report disable user_report
 
 - Deprecate old features
   - Deprecate 'damo features'
