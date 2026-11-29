@@ -62,6 +62,15 @@
     - damo attr_report submit user_report --addr 4G 4.1G --repeat 5 --delay 5ms
     - damo attr_report disable user_report
 
+    - damo damon report setup --producer --type user_report --addr 4G 5G \
+            --producer --type cpu_cycle_sample --freq 100hz
+    - damo damon report enable 0 1
+    - damo damon report submit 0 --repeat_count_delay -1 5ms
+    - damo damon report submit --producer 0 --repeat_count_delay -1 5ms \
+            --producer 1 --repeat_count_delay 5 100ms
+    - damo damon report disable 0
+    - damo damon report disable 1
+
 - Deprecate old features
   - Deprecate 'damo features'
     - show warning on stderr by 2026-10-07
