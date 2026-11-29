@@ -51,11 +51,14 @@
 - Add a test for 'damo report trace'
 - Unify traceevent handling in damo_report_trace and _damo_records.
 - Define and use simple Region for records.
-- kdamod command
-  - for controlling kdamonds
-    - damo kdamond status
-    - damo kdamond start
-    - damo kdamond stop
+
+- damon command
+  - damo damon kdamond setup --kdamond --ctx ...
+  - damo damon kdamond start 0 1
+  - damo damon kdamond stop 0 1
+  - damo damon kdamond commit 0 1
+  - damo damon kdamond record --kdamond_ctx 0 0 --kdamond_ctx 1 0
+  - damo damon kdamond status
 - attr_report command
   - for controlling attribute report system
     - damo attr_report enable user_report
