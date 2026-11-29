@@ -11,6 +11,7 @@ import _damo_fmt_str
 import _damo_fs
 import _damon
 import _damon_features
+import _damon_report
 
 sysfs_root = None
 
@@ -1329,6 +1330,28 @@ def commit_quota_goals(kdamond_idxs):
                 'commit_schemes_quota_goals')
         if err != None:
             return err
+
+def get_reports_dir():
+    '''Returns None if sysfs is not mounted'''
+    if get_sysfs_root() is None:
+        return None
+    return os.path.join(get_sysfs_root(), 'kernel/mm/damon/admin/reports')
+
+def files_content_to_report_producer(files_content):
+    state = files_content['producer_state'].strip()
+    report_type = files_content['report_type'].strip()
+    addr_start = files_content['addr_start'].strip()
+    addr_end = files_content['addr_start'].strip()
+    return _damon_report.Producer(state, report_type, addr_start, addr_end)
+
+def files_content_to_report_producers(files_contents):
+    return [files_content_to_report_producer(content)
+            for content in numbered_dirs_content(
+                files_contents, 'nr_producers')]
+
+def current_report_producers():
+    return files_content_to_report_producers(
+            _damo_fs.read_files(os.path.join(get_reports_dir(), 'producers')))
 
 # features
 
