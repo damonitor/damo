@@ -13,6 +13,7 @@ import _damo_fmt_str
 import _damo_yaml
 import _damon
 import _damon_args
+import _damon_report
 
 def read_kdamonds_from_file(input_file):
     # returns read kdamonds and error
@@ -211,6 +212,14 @@ def main(args):
             exit(1)
     pr_kdamonds(kdamonds, args.format, args.raw, args.show_cpu_usage,
                 args.omit_damos_tried_regions, show_modules=True)
+
+    if args.format != 'report':
+        return
+    report_producers = _damon_report.read_producers()
+    if len(report_producers) == 0:
+        return
+    for idx, producer in enumerate(report_producers):
+        print('report producer %d: %s' % (idx, producer.to_str(args.raw)))
 
 def set_argparser(parser):
     parser.add_argument(
