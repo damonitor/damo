@@ -5,7 +5,6 @@ Contains core functions for DAMON report system control.
 """
 
 import _damo_fmt_str
-import _damon
 
 report_type_user_report = 'user_report'
 report_types = [
@@ -32,10 +31,10 @@ class Producer:
         if not state in producer_states:
             raise Exception('unknown report producer state (%s)' % state)
         if state == producer_state_submit and \
-                report_type != _damon.damon_report_type_user_report:
+                report_type != report_type_user_report:
             raise Exception('producer state %s for type %s is unsupported' %
                             (state, report_type))
-        if not report_type in _damon.damon_report_types:
+        if not report_type in report_types:
             raise Exception('unknown report type (%s)' % report_type)
 
         self.state = state
