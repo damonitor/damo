@@ -4,6 +4,7 @@ picked by human sense, so could be incomplete and missing many things.
 v3.4.8
 - Fix reject filter support bug.
 - Fix age_ms sysfs read crash.
+- damo report damon: Show report producers.
 
 v3.4.7
 - damo tune: Do not unnecessarily reset tuned monitoring intervals.
