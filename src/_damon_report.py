@@ -39,6 +39,10 @@ class Producer:
                             (state, report_type))
         if not report_type in report_types:
             raise Exception('unknown report type (%s)' % report_type)
+        if report_type == report_type_user_report and (
+                addr_start is None or addr_end is None):
+            raise Exception('invalid address range (%s, %s) for %s report type'
+                            % (addr_start, addr_end, report_type))
 
         self.state = state
         self.report_type = report_type
