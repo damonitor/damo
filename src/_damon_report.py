@@ -4,6 +4,8 @@
 Contains core functions for DAMON report system control.
 """
 
+import collections
+
 import _damo_fmt_str
 import _damon_sysfs
 
@@ -54,6 +56,14 @@ class Producer:
         elif self.state == producer_state_off:
             words.append('disabled')
         return ' '.join(words)
+
+    def to_kvpairs(self, raw=False):
+        kv = collections.OrderedDict()
+        kv['state'] = self.state
+        kv['report_type'] = self.report_type
+        if self.addr_start is not None:
+            kv['addr_start'] = _damo_fmt_str.format_sz(self.addr_start, raw)
+            kv['addr_end'] = _damo_fmt_str.format_sz(self.addr_end, raw)
 
 def read_producers():
     return _damon_sysfs.current_report_producers()
