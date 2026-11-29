@@ -5,6 +5,7 @@ Contains core functions for DAMON report system control.
 """
 
 import _damo_fmt_str
+import _damon_sysfs
 
 report_type_user_report = 'user_report'
 report_types = [
@@ -41,3 +42,18 @@ class Producer:
         self.report_type = report_type
         self.addr_start = _damo_fmt_str.text_to_bytes(addr_start)
         self.addr_end = _damo_fmt_str.text_to_bytes(addr_end)
+
+    def to_str(self, raw):
+        words = ['%s' % self.report_type]
+        if self.report_type == report_type_user_report:
+            words.append('address [%s, %s)' % (
+                _damo_fmt_str.format_sz(self.addr_start, raw),
+                _damo_fmt_str.format_sz(self.addr_end, raw)))
+        if self.state == producer_state_on:
+            words.append('enabled')
+        elif self.state == producer_state_off:
+            words.append('disabled')
+        return ' '.join(words)
+
+def read_producers():
+    return _damon_sysfs.current_report_producers()
