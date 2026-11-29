@@ -12,6 +12,7 @@ import subprocess
 import time
 
 import _damo_fmt_str
+import _damon_report
 
 # Core data structures
 
@@ -67,11 +68,6 @@ damon_filter_types = [
         damon_filter_type_report_made,
         ]
 
-damon_report_type_user_report = 'user_report'
-damon_report_types = [
-        damon_report_type_user_report,
-        ]
-
 class DamonFilter:
     filter_type = None  # anon, memcg
     matching = None
@@ -94,7 +90,7 @@ class DamonFilter:
         if range_max is not None:
             self.range_max = _damo_fmt_str.text_to_bytes(range_max)
         if filter_report_type is not None and \
-                filter_report_type not in damon_report_types:
+                filter_report_type not in _damon_report.report_types:
             raise Exception('wrong filter_report_type (%s)' %
                             filter_report_type)
         self.filter_report_type = filter_report_type
