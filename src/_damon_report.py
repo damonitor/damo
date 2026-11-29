@@ -7,6 +7,11 @@ Contains core functions for DAMON report system control.
 import _damo_fmt_str
 import _damon
 
+report_type_user_report = 'user_report'
+report_types = [
+        report_type_user_report,
+        ]
+
 producer_state_on = "on"
 producer_state_off = "off"
 producer_state_submit = "submit"
