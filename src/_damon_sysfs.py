@@ -1350,6 +1350,9 @@ def files_content_to_report_producers(files_contents):
                 files_contents, 'nr_producers')]
 
 def current_report_producers():
+    producers_dir = os.path.join(get_reports_dir(), 'producers')
+    if not os.path.isdir(producers_dir):
+        return []
     return files_content_to_report_producers(
             _damo_fs.read_files(os.path.join(get_reports_dir(), 'producers')))
 
