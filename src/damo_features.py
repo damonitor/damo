@@ -15,8 +15,8 @@ def pr_infer_version(sysinfo):
     print('Seems the version of DAMON is %s' % version)
 
 def main(args):
-    _damo_deprecation_notice.will_be_deprecated(
-            feature='damo features', deadline='2026-12-25',
+    _damo_deprecation_notice.deprecated(
+            feature='damo features', deadline='2027-01-06',
             alternative='damo report sys_info')
     if args.invalidate_cache:
         err = _damo_sysinfo.rm_sysinfo_file()
