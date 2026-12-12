@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
 
-import platform
+import ctypes
 
 def format_nr_positive(nr, machine_friendly):
     raw_string = '%d' % nr
@@ -230,10 +230,8 @@ def format_bp(bp, machine_friendly):
 def indent_lines(string, indent_width):
     return '\n'.join([' ' * indent_width + l for l in string.split('\n')])
 
-uint_max = 2**32 - 1
-ulong_max = 2**64 - 1
-if platform.architecture()[0] != '64bit':
-    ulong_max = 2**32 - 1
+uint_max = ctypes.c_uint(-1).value
+ulong_max = ctypes.c_ulong(-1).value
 
 unit_to_bytes = {'B': 1,
         'K': 1 << 10, 'KB': 1 << 10, 'KiB': 1 << 10,
