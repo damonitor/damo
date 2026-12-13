@@ -1376,6 +1376,16 @@ def update_report_producers(producers):
     producers_dir = os.path.join(reports_dir, 'producers')
     return write_report_producers_dir(producers_dir, producers)
 
+def submit_report(producer_idx):
+    reports_dir = get_reports_dir()
+    if reports_dir is None:
+        return 'sysf is not mounted'
+    producer_dir = os.path.join(reports_dir, 'producers', '%d' % producer_idx)
+    state_file = os.path.join(producer_dir, 'producer_state')
+    if not os.path.isfile(state_file):
+        return 'state file not found'
+    return _damo_fs.write_file(state_file, 'submit')
+
 def files_content_to_report_producer(files_content):
     state = files_content['producer_state'].strip()
     report_type = files_content['report_type'].strip()
