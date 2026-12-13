@@ -1337,6 +1337,45 @@ def get_reports_dir():
         return None
     return os.path.join(get_sysfs_root(), 'kernel/mm/damon/admin/reports')
 
+def write_report_producer_dir(dir_path, producer):
+    type_path = os.path.join(dir_path, 'report_type')
+    err = _damo_fs.write_file(type_path, producer.report_type)
+    if err is not None:
+        return err
+    if producer.report_type == _damon_report.report_type_user_report:
+        addr_start_path = os.path.join(dir_path, 'addr_start')
+        err = _damo_fs.write_file(addr_start_path, '%d' % producer.addr_start)
+        if err is not None:
+            return err
+        addr_end_path = os.path.join(dir_path, 'addr_end')
+        err = _damo_fs.write_file(addr_end_path, '%d' % producer.addr_end)
+        if err is not None:
+            return err
+    if producer.state in [_damon_report.producer_state_on,
+                          _damon_report.producer_state_off]:
+        state_path = os.path.join(dir_path, 'producer_state')
+        err = _damo_fs.write_file(state_path, producer.state)
+        if err is not None:
+            return err
+    return None
+
+def write_report_producers_dir(dir_path, producers):
+    err = ensure_nr_file_for(os.path.join(dir_path, 'nr_producers'), producers)
+    if err:
+        return err
+    for idx, producer in enumerate(producers):
+        err = write_report_producer_dir(
+                os.path.join(dir_path, '%d' % idx), producer)
+        if err is not None:
+            return err
+
+def stage_report_producers(producers):
+    reports_dir = get_reports_dir()
+    if reports_dir is None:
+        return 'sysfs is not mounted'
+    producers_dir = os.path.join(reports_dir, 'producers')
+    return write_report_producers_dir(producers_dir, producers)
+
 def files_content_to_report_producer(files_content):
     state = files_content['producer_state'].strip()
     report_type = files_content['report_type'].strip()
