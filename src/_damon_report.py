@@ -80,10 +80,10 @@ def rm_producers():
         producer.state = producer_state_off
     err = _damon_sysfs.update_report_producers(producers)
     if err is not None:
-        print('disabling producers fail (%s)' % err)
+        return 'disabling producers fail (%s)' % err
     err = _damon_sysfs.update_report_producers([])
     if err is not None:
-        print('cleaning producers fail (%s)' % err)
+        return 'cleaning producers fail (%s)' % err
     return None
 
 def update_producers(producers):
