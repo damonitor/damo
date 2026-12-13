@@ -6,6 +6,7 @@ Stop DAMON.
 
 import _damon
 import _damon_args
+import _damon_report
 
 def main(args):
     _damon.ensure_root_and_initialized(args, load_sysinfo=False)
@@ -18,6 +19,10 @@ def main(args):
     err = _damon.turn_damon_off(running_kdamond_idxs)
     if err:
         print('DAMON turn off failed (%s)' % err)
+        exit(1)
+    err = _damon_report.rm_producers()
+    if err is not None:
+        print('DAMON report producers removal fail (%s)' % err)
         exit(1)
 
 def set_argparser(parser):
