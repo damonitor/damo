@@ -72,7 +72,7 @@ class Producer:
 def read_producers():
     return _damon_sysfs.current_report_producers()
 
-def rm_producers():
+def stop_producers():
     producers = read_producers()
     if len(producers) == 0:
         return None
@@ -81,9 +81,6 @@ def rm_producers():
     err = _damon_sysfs.update_report_producers(producers)
     if err is not None:
         return 'disabling producers fail (%s)' % err
-    err = _damon_sysfs.update_report_producers([])
-    if err is not None:
-        return 'cleaning producers fail (%s)' % err
     return None
 
 def update_producers(producers):

@@ -20,7 +20,7 @@ def main(args):
     if err:
         print('DAMON turn off failed (%s)' % err)
         exit(1)
-    err = _damon_report.rm_producers()
+    err = _damon_report.stop_producers()
     if err is not None:
         print('DAMON report producers removal fail (%s)' % err)
         exit(1)
