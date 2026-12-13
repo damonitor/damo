@@ -21,6 +21,7 @@ except ModuleNotFoundError:
 import _damo_subproc
 import _damo_sysinfo
 import _damon
+import _damon_report
 import damo_report_pa_layout
 
 # Kdamonds construction from command line arguments
@@ -1892,6 +1893,22 @@ def set_damos_argparser(parser, hide_help):
                         # number of schemes for each context (in order)
                         help=argparse.SUPPRESS)
 
+def set_report_producer_argparser(parser):
+    parser.add_argument('--report_producer', action='store_true',
+                        help='mark start of options for a report producer '
+                        'on the command line')
+    parser.add_argument('--producer_report_type', action='append',
+                        choices=_damon_report.report_types,
+                        help='report type of the producer')
+    parser.add_argument('--producer_addr_range', action='append', nargs=2,
+                        metavar=('<start addr>', '<end addr>'),
+                        help='address range for the producer')
+    parser.add_argument('--producer_state', action='append',
+                        choices=[_damon_report.producer_state_on,
+                                 _damon_report.producer_state_off,
+                                 ],
+                        help='producer state')
+
 def set_misc_damon_params_argparser(parser):
     parser.add_argument('-c', '--schemes', metavar='<json string or file>',
                         # data access monitoring-based operation schemes
@@ -1913,6 +1930,7 @@ def set_damon_params_argparser(parser, min_help):
     set_monitoring_damos_common_args(parser, min_help)
     set_monitoring_argparser(parser, min_help)
     set_damos_argparser(parser, min_help)
+    set_report_producer_argparser(parser)
     set_misc_damon_params_argparser(parser)
     set_monitoring_attrs_pinpoint_argparser(parser, hide_help=True)
 
