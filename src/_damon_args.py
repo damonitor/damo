@@ -1506,6 +1506,50 @@ def kdamonds_for(args):
 def self_started_target(args):
     return 'self_started_target' in args and args.self_started_target
 
+def ensure_min_len_list(none_or_list, min_nr):
+    list_ = [] if none_or_list is None else none_or_list
+    if len(list_) > min_nr:
+        return None, 'too many arguments'
+    if len(list_) < min_nr:
+        list_ += [None for _ in range(min_nr - len(list_))]
+    return list_, None
+
+def report_producers_for(args):
+    '''
+    Return a list of _damon_report.Producer and an error.
+    '''
+    nr_producers = sys.argv.count('--report_producer')
+    if nr_producers == 0:
+        return [], None
+    report_types, err = ensure_min_len_list(
+            args.producer_report_type, nr_producers)
+    if err is not None:
+        return None, 'wrong --producer_report_type (%s)' % err
+    addr_ranges, err = ensure_min_len_list(
+            args.producer_addr_range, nr_producers)
+    if err is not None:
+        return None, 'wrong --producer_report_type (%s)' % err
+    states, err = ensure_min_len_list(
+            args.producer_state, nr_producers)
+    if err is not None:
+        return None, 'wrong --producer_state (%s)' % err
+
+    producers = []
+    for idx in range(nr_producers):
+        report_type = report_types[idx]
+        addr_range = addr_ranges[idx]
+        state = states[idx]
+
+        if report_type is _damon_report.report_type_user_report:
+            if addr_range is None:
+                return None, '--producer_addr_range is missed'
+        try:
+            producers.append(_damon_report.Producer(
+                state, report_type, addr_range[0], addr_range[1]))
+        except Exception as e:
+            return None, '%d-th report producer creation fail (%s)' % e
+    return producers, None
+
 # Command line processing helpers
 
 def is_ongoing_target(args):
