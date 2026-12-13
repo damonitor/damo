@@ -31,6 +31,7 @@ import damo_schemes
 import damo_setup_cli_completion
 import damo_start
 import damo_stop
+import damo_submit_report
 import damo_tune
 import damo_validate
 import damo_version
@@ -43,6 +44,9 @@ subcmds = [
             msg='update input parameters of ongoing DAMON'),
         _damo_subcmds.DamoSubCmd(name='stop', module=damo_stop,
             msg='stop running DAMON'),
+        _damo_subcmds.DamoSubCmd(
+            name='submit_report', module=damo_submit_report,
+            msg='submit data attribute report'),
 
         # DAMON result recording and reporting/replaying
         _damo_subcmds.DamoSubCmd(name='record', module=damo_record,
