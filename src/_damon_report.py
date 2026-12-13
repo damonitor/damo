@@ -85,3 +85,6 @@ def stop_producers():
 
 def update_producers(producers):
     return _damon_sysfs.update_report_producers(producers)
+
+def submit_report(producer_idx):
+    return _damon_sysfs.submit_report(producer_idx)
