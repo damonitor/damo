@@ -18,7 +18,7 @@ def main(args):
     if err:
         print('tuning failed (%s)' % err)
         exit(1)
-    err = _damon_args.update_producers_for(args)
+    err = _damon_args.update_report_producers_for(args)
     if err:
         print('producers update fail (%s)' % err)
         print('kdamonds are updated, though')

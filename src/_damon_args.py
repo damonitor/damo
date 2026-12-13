@@ -1550,7 +1550,7 @@ def report_producers_for(args):
             return None, '%d-th report producer creation fail (%s)' % e
     return producers, None
 
-def update_producers_for(args):
+def update_report_producers_for(args):
     producers, err = report_producers_for(args)
     if err is not None:
         return 'producers creation fail (%s)' % err
