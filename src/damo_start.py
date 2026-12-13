@@ -43,6 +43,12 @@ def main(args):
         print('could not turn on damon (%s)' % err)
         exit(1)
 
+    err = _damon_args.update_report_producers_for(args)
+    if err is not None:
+        print('report producers setup fail (%s)' % err)
+        print('kdamonds are started, though')
+        exit(1)
+
     if args.include_child_tasks is True:
         signal.signal(signal.SIGINT, sighandler)
         signal.signal(signal.SIGTERM, sighandler)
