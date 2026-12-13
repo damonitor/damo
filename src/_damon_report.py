@@ -85,3 +85,6 @@ def rm_producers():
     if err is not None:
         print('cleaning producers fail (%s)' % err)
     return None
+
+def update_producers(producers):
+    return _damon_sysfs.stage_report_producers(producers)
