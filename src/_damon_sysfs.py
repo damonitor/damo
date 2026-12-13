@@ -1369,7 +1369,7 @@ def write_report_producers_dir(dir_path, producers):
         if err is not None:
             return err
 
-def stage_report_producers(producers):
+def update_report_producers(producers):
     reports_dir = get_reports_dir()
     if reports_dir is None:
         return 'sysfs is not mounted'
