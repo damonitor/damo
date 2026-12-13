@@ -1550,6 +1550,12 @@ def report_producers_for(args):
             return None, '%d-th report producer creation fail (%s)' % e
     return producers, None
 
+def update_producers_for(args):
+    producers, err = report_producers_for(args)
+    if err is not None:
+        return 'producers creation fail (%s)' % err
+    return _damon_report.update_producers(producers)
+
 # Command line processing helpers
 
 def is_ongoing_target(args):
