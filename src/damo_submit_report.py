@@ -8,7 +8,7 @@ import _damon
 import _damon_report
 
 def main(args):
-    _damon.ensure_root_and_initialized(args)
+    _damon.ensure_root_permission()
     err = _damon_report.submit_report(args.producer_idx)
     if err is not None:
         print(err)
