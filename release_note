@@ -2,6 +2,8 @@ This file records important changes that made in each release.  Those are
 picked by human sense, so could be incomplete and missing many things.
 
 v3.4.9
+- damo start,tune,stop: Support report producers.
+- Introduce 'damo submit_report' command.
 - damo report damon: Fix report producers read crash.
 
 v3.4.8
