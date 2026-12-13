@@ -690,12 +690,14 @@ def set_nr_args(args):
         if v is not None and v != []:
             return '--[damos]_nr_* cannot be used with start markers'
 
-    if args.damon_target is False:
-        sys.argv = ['--damon_target'] + sys.argv
-    if args.damon_ctx is False:
-        sys.argv = ['--damon_ctx'] + sys.argv
     if args.kdamond is False:
-        sys.argv = ['--kdamond'] + sys.argv
+        sys.argv.insert(1, '--kdamond')
+    if args.damon_ctx is False:
+        kdamond_idx = sys.argv.index('--kdamond')
+        sys.argv.insert(kdamond_idx + 1, '--damon_ctx')
+    if args.damon_target is False:
+        ctx_idx = sys.argv.index('--damon_ctx')
+        sys.argv.insert(ctx_idx + 1, '--damon_target')
 
     kdamond_idx = -1
     nr_ctxs = []
