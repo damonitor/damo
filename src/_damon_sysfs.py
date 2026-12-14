@@ -1360,6 +1360,8 @@ def write_report_producer_dir(dir_path, producer):
     return None
 
 def write_report_producers_dir(dir_path, producers):
+    if not os.path.isdir(dir_path):
+        return None
     err = ensure_nr_file_for(os.path.join(dir_path, 'nr_producers'), producers)
     if err:
         return err
