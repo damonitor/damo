@@ -392,13 +392,13 @@ features_list = [
                      upstreamed_version='none'),
 
         DamonFeature(name='sysfs/report_producer',
-                     upstream_status='hacking on damon/next',
+                     upstream_status='merged into mm.git',
                      upstreamed_version='none'),
         DamonFeature(name='sysfs/probe_type_report_made',
-                     upstream_status='hacking on damon/next',
+                     upstream_status='merged into mm.git',
                      upstreamed_version='none'),
         DamonFeature(name='sysfs/report_type_user_report',
-                     upstream_status='hacking on damon/next',
+                     upstream_status='merged into mm.git',
                      upstreamed_version='none'),
 
 
