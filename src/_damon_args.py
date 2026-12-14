@@ -1164,6 +1164,10 @@ def warn_for_features(arg, features):
 
 def warn_unsupported_damon_features_for(args):
     # damon/next
+
+    if args.report_producer is True:
+        warn_for('--report_producer', 'sysfs/report_producer')
+
     if args.damos_filter != []:
         filters, err = damos_options_to_filters(args.damos_filter)
         if err is None:
