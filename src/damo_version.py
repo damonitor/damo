@@ -3,7 +3,7 @@
 import os
 import subprocess
 
-__version__ = '3.4.8'
+__version__ = '3.4.9'
 
 def get_release_version():
     return __version__
