@@ -4,6 +4,12 @@ Deprecated, or Will be Deprecated Features
 Below are features that deprecated, or will be deprecated.  If you depend on
 any of those, please [report](REPORTING.md).
 
+`--nr_*` options of `damo start`, `damo tune`
+---------------------------------------------
+
+Will be deprecated.  Use `--kdamond`, `--damon_ctx` like options start markers
+instead.
+
 `damo features`
 ---------------
 
