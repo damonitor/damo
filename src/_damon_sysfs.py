@@ -1392,7 +1392,7 @@ def files_content_to_report_producer(files_content):
     state = files_content['producer_state'].strip()
     report_type = files_content['report_type'].strip()
     addr_start = files_content['addr_start'].strip()
-    addr_end = files_content['addr_start'].strip()
+    addr_end = files_content['addr_end'].strip()
     return _damon_report.Producer(state, report_type, addr_start, addr_end)
 
 def files_content_to_report_producers(files_contents):
