@@ -1165,6 +1165,11 @@ def warn_for_features(arg, features):
 def warn_unsupported_damon_features_for(args):
     # damon/next
 
+    if args.sample_primitives is not None:
+        warn_for('--sample_primitives', 'sysfs/damon_sample_control')
+
+    # mm.git
+
     if args.report_producer is True:
         warn_for('--report_producer', 'sysfs/report_producer')
 
@@ -1176,9 +1181,6 @@ def warn_unsupported_damon_features_for(args):
                     warn_for('--damos_filter with age_ms type',
                              'sysfs/damos_filter_age_ms')
 
-    if args.sample_primitives is not None:
-        warn_for('--sample_primitives', 'sysfs/damon_sample_control')
-
     for probe_filter_args in args.probe_filter:
         if _damon.damon_filter_type_report_made in probe_filter_args:
             warn_for(
@@ -1186,7 +1188,7 @@ def warn_unsupported_damon_features_for(args):
                     _damon.damon_filter_type_report_made,
                     'sysfs/probe_type_report_made')
 
-    # mm.git
+    # 7.4
 
     for probe_filter_args in args.probe_filter:
         if _damon.damon_filter_type_hugepage_size in probe_filter_args:
