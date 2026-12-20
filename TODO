@@ -53,6 +53,11 @@
 - Define and use simple Region for records.
 
 - Deprecate old features
+  - Deprecate '--nr_*' options
+    - show warning on warning on stderr by 2027-01-20
+    - mark as deprecated by 2027-02-20
+    - break functionality by 2027-03-20
+    - remove by 2027-04-20
   - Deprecate 'damo features'
     - show warning on stderr by 2026-10-07
     - mark as deprecated by 2026-11-25
