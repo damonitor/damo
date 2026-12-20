@@ -390,7 +390,6 @@ features_list = [
         DamonFeature(name='sysfs/probe_type_active',
                      upstream_status='merged into mm.git',
                      upstreamed_version='none'),
-
         DamonFeature(name='sysfs/report_producer',
                      upstream_status='merged into mm.git',
                      upstreamed_version='none'),
