@@ -341,6 +341,9 @@ def report_recorded_trace(args):
 
 def main(args):
     if args.input is not None:
+        if args.output is not None:
+            print('--input and --output cannot be used together')
+            exit(1)
         return report_recorded_trace(args)
 
     global tracer_pipe
