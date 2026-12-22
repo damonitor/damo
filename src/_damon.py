@@ -2201,7 +2201,6 @@ def add_commit_vaddr_child_targets(kdamonds):
     old_targets_list = []
     for kd in kdamonds:
         for ctx in kd.contexts:
-            ctx = kdamonds[0].contexts[0]
             need_commit_, old_targets = add_vaddr_child_targets(ctx)
             if need_commit_ is True:
                 need_commit = True
