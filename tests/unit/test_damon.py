@@ -5,6 +5,7 @@ import collections
 import copy
 import json
 import unittest
+import unittest.mock
 
 import _test_damo_common
 
@@ -363,6 +364,60 @@ class TestDamon(unittest.TestCase):
         result_targets = _damon.best_effort_target_arrange(
                 updated_targets, new_targets)
         self.assertEqual(result_targets, expect_targets)
+
+    def test_add_commit_vaddr_child_targets(self):
+        children_map = {'100': [101], '200': [201]}
+
+        def get_children(pid):
+            return children_map.get(pid, [])
+
+        ctx0 = _damon.DamonCtx(
+                ops='vaddr', targets=[_damon.DamonTarget(pid=100)])
+        ctx1 = _damon.DamonCtx(
+                ops='vaddr', targets=[_damon.DamonTarget(pid=200)])
+        kdamonds = [
+                _damon.Kdamond(state='on', pid=1, contexts=[ctx0]),
+                _damon.Kdamond(state='on', pid=2, contexts=[ctx1]),
+                ]
+        with unittest.mock.patch.object(
+                _damon, 'pid_running', return_value=True), \
+                unittest.mock.patch.object(
+                    _damon, 'get_childs_pids', side_effect=get_children), \
+                unittest.mock.patch.object(
+                    _damon._damo_sysinfo, 'damon_feature_available',
+                    return_value=True), \
+                unittest.mock.patch.object(
+                    _damon, 'commit', return_value=None):
+            err = _damon.add_commit_vaddr_child_targets(kdamonds)
+        self.assertIsNone(err)
+        self.assertEqual([t.pid for t in ctx0.targets], [100, 101])
+        self.assertEqual([t.pid for t in ctx1.targets], [200, 201])
+
+        paddr_targets = [
+                _damon.DamonTarget(
+                    pid=None, regions=[_damon.DamonRegion(0, 4096)]),
+                ]
+        ctx_paddr = _damon.DamonCtx(
+                ops='paddr', targets=list(paddr_targets))
+        ctx_vaddr = _damon.DamonCtx(
+                ops='vaddr', targets=[_damon.DamonTarget(pid=200)])
+        kdamonds = [
+                _damon.Kdamond(state='on', pid=1, contexts=[ctx_paddr]),
+                _damon.Kdamond(state='on', pid=2, contexts=[ctx_vaddr]),
+                ]
+        with unittest.mock.patch.object(
+                _damon, 'pid_running', return_value=True), \
+                unittest.mock.patch.object(
+                    _damon, 'get_childs_pids', side_effect=get_children), \
+                unittest.mock.patch.object(
+                    _damon._damo_sysinfo, 'damon_feature_available',
+                    return_value=True), \
+                unittest.mock.patch.object(
+                    _damon, 'commit', return_value='err'):
+            err = _damon.add_commit_vaddr_child_targets(kdamonds)
+        self.assertEqual(err, 'commit failed (err)')
+        self.assertEqual(ctx_paddr.targets, paddr_targets)
+        self.assertEqual([t.pid for t in ctx_vaddr.targets], [200])
 
 if __name__ == '__main__':
     unittest.main()
