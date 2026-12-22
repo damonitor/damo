@@ -2197,23 +2197,18 @@ def add_vaddr_child_targets(ctx):
     return changes_made, orig_targets
 
 def add_commit_vaddr_child_targets(kdamonds):
-    need_commit = False
-    old_targets_list = []
+    ctx_old_targets = []
     for kd in kdamonds:
         for ctx in kd.contexts:
-            need_commit_, old_targets = add_vaddr_child_targets(ctx)
-            if need_commit_ is True:
-                need_commit = True
-            old_targets_list.append(old_targets)
-    if not need_commit:
+            changes_made, old_targets = add_vaddr_child_targets(ctx)
+            if changes_made:
+                ctx_old_targets.append((ctx, old_targets))
+    if not ctx_old_targets:
         return
     err = commit(kdamonds, commit_targets_only=True)
     if err is not None:
-        idx = 0
-        for kd in kdamonds:
-            for ctx in kd.contexts:
-                ctx.targets = old_targets_list[idx]
-                idx += 1
+        for ctx, old_targets in ctx_old_targets:
+            ctx.targets = old_targets
         return 'commit failed (%s)' % err
 
     return None
