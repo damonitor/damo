@@ -4,6 +4,7 @@
 import collections
 import copy
 import json
+import subprocess
 import unittest
 import unittest.mock
 
@@ -447,6 +448,24 @@ class TestDamon(unittest.TestCase):
                                  ['100', '101', '102'])
         # only the first call finds new child processes
         self.assertEqual(mock_commit.call_count, 1)
+
+    def test_get_childs_pids(self):
+        # 1 -> 2 -> 4 -> 5
+        #   -> 3
+        children_map = {'1': b'2\n3\n', '2': b'4\n', '4': b'5\n'}
+
+        def ps(cmd):
+            ppid = cmd[cmd.index('--ppid') + 1]
+            if not ppid in children_map:
+                raise subprocess.CalledProcessError(1, cmd)
+            return children_map[ppid]
+
+        with unittest.mock.patch.object(
+                _damon.subprocess, 'check_output', side_effect=ps) as mock_ps:
+            self.assertEqual(
+                    sorted(_damon.get_childs_pids('1')), ['2', '3', '4', '5'])
+        # one execution per process
+        self.assertEqual(mock_ps.call_count, 5)
 
 if __name__ == '__main__':
     unittest.main()

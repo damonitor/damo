@@ -2134,7 +2134,7 @@ def get_childs_pids(pid):
     except:
         childs_pids = []
 
-    ret = childs_pids
+    ret = list(childs_pids)
     for child_pid in childs_pids:
         childs_childs_pids = get_childs_pids(child_pid)
         ret.extend(childs_childs_pids)
