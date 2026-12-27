@@ -678,7 +678,7 @@ def update_nr_list_for(word, option_name, nr_idx, nrs):
         raise Exception('bug! %s >= %s' % (nr_idx, len(nrs)))
     nrs[nr_idx] += 1
 
-def set_nr_args(args):
+def set_nr_args(args, sys_argv=None):
     '''Return an error'''
     if args.kdamond is False and args.damon_ctx is False and \
             args.probe is False and args.damos_scheme is False:
@@ -690,14 +690,17 @@ def set_nr_args(args):
         if v is not None and v != []:
             return '--[damos_]nr_* cannot be used with start markers'
 
+    if sys_argv is None:
+        sys_argv = sys.argv
+
     if args.kdamond is False:
-        sys.argv.insert(1, '--kdamond')
+        sys_argv.insert(1, '--kdamond')
     if args.damon_ctx is False:
-        kdamond_idx = sys.argv.index('--kdamond')
-        sys.argv.insert(kdamond_idx + 1, '--damon_ctx')
+        kdamond_idx = sys_argv.index('--kdamond')
+        sys_argv.insert(kdamond_idx + 1, '--damon_ctx')
     if args.damon_target is False:
-        ctx_idx = sys.argv.index('--damon_ctx')
-        sys.argv.insert(ctx_idx + 1, '--damon_target')
+        ctx_idx = sys_argv.index('--damon_ctx')
+        sys_argv.insert(ctx_idx + 1, '--damon_target')
 
     kdamond_idx = -1
     nr_ctxs = []
@@ -714,7 +717,7 @@ def set_nr_args(args):
     damos_nr_quota_goals = []
     damos_nr_filters = []
 
-    for field in sys.argv:
+    for field in sys_argv:
         if field == '--kdamond':
             kdamond_idx += 1
             nr_ctxs.append(0)
