@@ -316,5 +316,33 @@ class TestDamonArgs(unittest.TestCase):
                 self.assertEqual(err, None)
                 self.assertEqual(answer, [expect])
 
+    def test_set_nr_args(self):
+        parser = argparse.ArgumentParser()
+        _damon_args.set_argparser(
+                parser, add_record_options=False, min_help=True)
+
+        sys_argv = '--kdamond --damon_ctx --damon_target'.split()
+        args = parser.parse_args(sys_argv)
+        err = _damon_args.set_nr_args(args, sys_argv)
+        self.assertIsNone(err)
+        self.assertEqual(args.nr_ctxs, [1])
+        self.assertEqual(args.nr_targets, [1])
+
+        sys_argv = '''--kdamond --damon_ctx
+                        --damon_target --damon_target'''.split()
+        args = parser.parse_args(sys_argv)
+        err = _damon_args.set_nr_args(args, sys_argv)
+        self.assertIsNone(err)
+        self.assertEqual(args.nr_ctxs, [1])
+        self.assertEqual(args.nr_targets, [2])
+
+        sys_argv = '''--kdamond --damon_ctx --damon_target
+                        --kdamond --damon_ctx --damon_target'''.split()
+        args = parser.parse_args(sys_argv)
+        err = _damon_args.set_nr_args(args, sys_argv)
+        self.assertIsNone(err)
+        self.assertEqual(args.nr_ctxs, [1, 1])
+        self.assertEqual(args.nr_targets, [1, 1])
+
 if __name__ == '__main__':
     unittest.main()
