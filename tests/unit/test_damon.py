@@ -419,5 +419,34 @@ class TestDamon(unittest.TestCase):
         self.assertEqual(ctx_paddr.targets, paddr_targets)
         self.assertEqual([t.pid for t in ctx_vaddr.targets], [200])
 
+    def test_add_commit_vaddr_child_targets_repeated(self):
+        # 100 -> 101 -> 102
+        children_map = {'100': ['101', '102'], '101': ['102']}
+
+        def get_children(pid):
+            return children_map.get(pid, [])
+
+        # pids from the user are integers, those from 'ps' are strings
+        ctx = _damon.DamonCtx(
+                ops='vaddr', targets=[_damon.DamonTarget(pid=100),
+                                      _damon.DamonTarget(pid=101)])
+        kdamonds = [_damon.Kdamond(state='on', pid=1, contexts=[ctx])]
+        with unittest.mock.patch.object(
+                _damon, 'pid_running', return_value=True), \
+                unittest.mock.patch.object(
+                    _damon, 'get_childs_pids', side_effect=get_children), \
+                unittest.mock.patch.object(
+                    _damon._damo_sysinfo, 'damon_feature_available',
+                    return_value=True), \
+                unittest.mock.patch.object(
+                    _damon, 'commit', return_value=None) as mock_commit:
+            for _ in range(3):
+                err = _damon.add_commit_vaddr_child_targets(kdamonds)
+                self.assertIsNone(err)
+                self.assertEqual(['%s' % t.pid for t in ctx.targets],
+                                 ['100', '101', '102'])
+        # only the first call finds new child processes
+        self.assertEqual(mock_commit.call_count, 1)
+
 if __name__ == '__main__':
     unittest.main()

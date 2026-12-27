@@ -2178,6 +2178,7 @@ def add_vaddr_child_targets(ctx):
 
     changes_made = False
     orig_targets = ctx.targets
+    target_pids = ['%s' % t.pid for t in orig_targets]
     updated_targets = []
     child_targets = []
     for orig_target in orig_targets:
@@ -2186,6 +2187,9 @@ def add_vaddr_child_targets(ctx):
             updated_targets[-1].obsolete = True
             changes_made = True
         for child_pid in get_childs_pids('%s' % orig_target.pid):
+            if child_pid in target_pids:
+                continue
+            target_pids.append(child_pid)
             child_targets.append(DamonTarget(pid=child_pid, regions=[]))
             changes_made = True
     if changes_made:
