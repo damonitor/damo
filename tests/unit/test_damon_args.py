@@ -15,33 +15,10 @@ import _damon_features
 import _damon_sysfs
 
 def set_damon_sysfs_features():
-    avail_features = []
-    for name, support in {
-            'debugfs/init_regions': True, 'sysfs/init_regions': True,
-            'debugfs/schemes': True, 'sysfs/schemes': True,
-            'debugfs/schemes_stat_qt_exceed': True,
-            'sysfs/schemes_stat_qt_exceed': True,
-            'debugfs/init_regions_target_idx': True,
-            'debugfs/schemes_prioritization': True,
-            'sysfs/schemes_prioritization': True,
-            'sysfs/schemes_tried_regions': False, 'debugfs/record': False,
-            'debugfs/schemes_time_quota': True,
-            'sysfs/schemes_time_quota': True, 'sysfs/fvaddr': False,
-            'debugfs/paddr': True, 'sysfs/paddr': True,
-            'debugfs/schemes_wmarks': True, 'sysfs/schemes_wmarks': True,
-            'debugfs/schemes_size_quota': True,
-            'sysfs/schemes_size_quota': True,
-            'debugfs/schemes_stat_succ': True, 'sysfs/schemes_stat_succ': True,
-            'debugfs/vaddr': True, 'sysfs/vaddr': True,
-            }.items():
-        if not support:
-            continue
-        for feature in _damon_features.features_list:
-            if feature.name == name:
-                avail_features.append(feature)
     _damo_sysinfo.system_info = _damo_sysinfo.SystemInfo(
             damo_version=None, kernel_version=None,
-            avail_damon_features=avail_features)
+            avail_damon_features=[feature for feature in
+                                  _damon_features.features_list])
 
 class TestDamonArgs(unittest.TestCase):
     def test_kdamonds_for(self):
