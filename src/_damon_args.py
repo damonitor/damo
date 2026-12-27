@@ -829,7 +829,6 @@ def fillup_none_target_args(args):
         if attr_val is None:
             setattr(args, attr_name, [None] * nr_targets)
         elif len(attr_val) < nr_targets:
-            print(attr_name, attr_val)
             setattr(args, attr_name,
                     attr_val + [None] * (nr_targets - len(attr_val)))
 
