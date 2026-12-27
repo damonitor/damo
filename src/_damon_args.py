@@ -793,6 +793,8 @@ def get_nr_ctxs(args):
     return max(candidates)
 
 def get_nr_targets(args):
+    if args.nr_targets is not None:
+        return sum(args.nr_targets)
     candidates = []
     for v in [args.target_pid, args.regions, args.numa_node]:
         if v is not None:
