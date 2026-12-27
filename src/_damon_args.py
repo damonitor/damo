@@ -777,6 +777,8 @@ def set_nr_args(args):
     return None
 
 def get_nr_ctxs(args):
+    if args.nr_ctxs is not None:
+        return sum(args.nr_ctxs)
     candidates = []
     for v in [args.ops, args.nr_probes, args.sample, args.aggr, args.updr,
               args.minr, args.maxr, args.monitoring_intervals,
