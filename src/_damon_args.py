@@ -1561,7 +1561,7 @@ def report_producers_for(args):
             producers.append(_damon_report.Producer(
                 state, report_type, addr_range[0], addr_range[1]))
         except Exception as e:
-            return None, '%d-th report producer creation fail (%s)' % e
+            return None, '%d-th report producer creation fail (%s)' % (idx, e)
     return producers, None
 
 def update_report_producers_for(args):
