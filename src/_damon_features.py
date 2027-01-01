@@ -400,6 +400,10 @@ features_list = [
                      upstream_status='merged into v7.5-rc1',
                      upstreamed_version='none'),
 
+        DamonFeature(name='sysfs/report_type_access',
+                     upstream_status='hacking on damon-hack',
+                     upstreamed_version='none'),
+
         # planned to not be upstreamed.
         DamonFeature(name='sysfs/damon_sample_control',
                      upstream_status='hacking on damon-hack',
