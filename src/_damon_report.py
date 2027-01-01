@@ -75,7 +75,7 @@ class Producer:
         kv = collections.OrderedDict()
         kv['state'] = self.state
         kv['report_type'] = self.report_type
-        if self.addr_start is not None:
+        if self.report_type == report_type_user_report:
             kv['addr_start'] = _damo_fmt_str.format_sz(self.addr_start, raw)
             kv['addr_end'] = _damo_fmt_str.format_sz(self.addr_end, raw)
         if self.report_type == report_type_access:
