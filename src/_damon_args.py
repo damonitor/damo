@@ -1150,6 +1150,7 @@ def update_args_defaults(args):
             'damos_quota_fail_charge_ratio', 'damos_quota_goal',
             'damos_quota_goal_tuner', 'damos_nr_quota_goals', 'damos_filter',
             'damos_nr_filters', 'damos_wmarks', 'damos_max_nr_snapshots',
+            'producer_report_type',
             ]:
         if getattr(args, arg_name) is None:
             setattr(args, arg_name, [])
