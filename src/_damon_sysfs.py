@@ -1396,9 +1396,16 @@ def submit_report(producer_idx):
 def files_content_to_report_producer(files_content):
     state = files_content['producer_state'].strip()
     report_type = files_content['report_type'].strip()
-    addr_start = files_content['addr_start'].strip()
-    addr_end = files_content['addr_end'].strip()
-    freq = files_content['freq'].strip()
+    if report_type == _damon_report.report_type_user_report:
+        addr_start = files_content['addr_start'].strip()
+        addr_end = files_content['addr_end'].strip()
+    else:
+        addr_start = None
+        addr_end = None
+    if report_type == _damon_report.report_type_access:
+        freq = files_content['freq'].strip()
+    else:
+        freq = None
     return _damon_report.Producer(
             state, report_type, addr_start, addr_end, freq)
 
