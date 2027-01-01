@@ -385,25 +385,24 @@ features_list = [
                      upstreamed_version='none'),
 
         DamonFeature(name='sysfs/damos_filter_age_ms',
-                     upstream_status='merged into mm.git',
+                     upstream_status='merged into v7.5-rc1',
                      upstreamed_version='none'),
         DamonFeature(name='sysfs/probe_type_active',
-                     upstream_status='merged into mm.git',
+                     upstream_status='merged into v7.5-rc1',
                      upstreamed_version='none'),
         DamonFeature(name='sysfs/report_producer',
-                     upstream_status='merged into mm.git',
+                     upstream_status='merged into v7.5-rc1',
                      upstreamed_version='none'),
         DamonFeature(name='sysfs/probe_type_report_made',
-                     upstream_status='merged into mm.git',
+                     upstream_status='merged into v7.5-rc1',
                      upstreamed_version='none'),
         DamonFeature(name='sysfs/report_type_user_report',
-                     upstream_status='merged into mm.git',
+                     upstream_status='merged into v7.5-rc1',
                      upstreamed_version='none'),
-
 
         # planned to not be upstreamed.
         DamonFeature(name='sysfs/damon_sample_control',
-                     upstream_status='hacking on damon/next',
+                     upstream_status='hacking on damon-hack',
                      upstreamed_version='none',
                      comments='a replacement of ops_attrs; ' \
                              'will be replaced by attrs_monitoring'),
