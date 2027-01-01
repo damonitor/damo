@@ -10,8 +10,10 @@ import _damo_fmt_str
 import _damon_sysfs
 
 report_type_user_report = 'user_report'
+report_type_access = 'access'
 report_types = [
         report_type_user_report,
+        report_type_access,
         ]
 
 producer_state_on = "on"
