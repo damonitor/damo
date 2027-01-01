@@ -47,6 +47,9 @@ class Producer:
                 addr_start is None or addr_end is None):
             raise Exception('invalid address range (%s, %s) for %s report type'
                             % (addr_start, addr_end, report_type))
+        if freq is not None and report_type != report_type_access:
+            raise Exception(
+                    'freq is set for !access report type (%s)' % report_type)
         if report_type == report_type_access and freq is None:
             raise Exception('freq is unset for access report type')
 
