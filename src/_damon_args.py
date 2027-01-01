@@ -1170,12 +1170,12 @@ def warn_for_features(arg, features):
             (arg, ', '.join(features)))
 
 def warn_unsupported_damon_features_for(args):
-    # damon/next
+    # damon-hack
 
     if args.sample_primitives is not None:
         warn_for('--sample_primitives', 'sysfs/damon_sample_control')
 
-    # mm.git
+    # 7.5
 
     if args.report_producer is True:
         warn_for('--report_producer', 'sysfs/report_producer')
