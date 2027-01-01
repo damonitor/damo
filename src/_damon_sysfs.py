@@ -1351,6 +1351,11 @@ def write_report_producer_dir(dir_path, producer):
         err = _damo_fs.write_file(addr_end_path, '%d' % producer.addr_end)
         if err is not None:
             return err
+    if producer.report_type == _damon_report.report_type_access:
+        freq_path = os.path.join(dir_path, 'freq')
+        err = _damo_fs.write_file(freq_path, '%d' % producer.freq)
+        if err is not None:
+            return err
     if producer.state in [_damon_report.producer_state_on,
                           _damon_report.producer_state_off]:
         state_path = os.path.join(dir_path, 'producer_state')
