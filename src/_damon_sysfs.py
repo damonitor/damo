@@ -1722,6 +1722,21 @@ def mk_feature_supports_map():
             os.path.join(get_sysfs_root(), 'kernel/mm/damon/admin/reports')):
         supports_map['sysfs/report_producer'] = True
 
+        orig_producers = _damon_report.read_producers()
+        if len(orig_producers) == 0:
+            err = _damon_report.update_producers(
+                    [_damon_report.Producer(
+                        state=_damon_report.producer_state_off,
+                        report_type=_damon_report.report_type_user_report,
+                        addr_start=0, addr_end=0)])
+            if err is not None:
+                raise Exception('test-purpose report producer setup fail')
+            freq_file = os.path.join(
+                    get_sysfs_root(),
+                    'kernel/mm/damon/admin/reports/producers/0/freq')
+            if os.path.isfile(freq_file):
+                supports_map['sysfs/report_type_access'] = True
+
     err = stage_kdamonds(orig_kdamonds)
     if err is not None:
         return None, 'restoring original kdamonds setup failed'
