@@ -1552,6 +1552,8 @@ def report_producers_for(args):
     for idx in range(nr_producers):
         report_type = report_types[idx]
         addr_range = addr_ranges[idx]
+        if addr_range is None:
+            addr_range = [0, 0]
         state = states[idx]
 
         if report_type is _damon_report.report_type_user_report:
