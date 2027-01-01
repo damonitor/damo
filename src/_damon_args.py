@@ -1175,6 +1175,9 @@ def warn_unsupported_damon_features_for(args):
     if args.sample_primitives is not None:
         warn_for('--sample_primitives', 'sysfs/damon_sample_control')
 
+    if _damon_report.report_type_access in args.producer_report_type:
+        warn_for('--producer_report_type access', 'sysfs/report_type_access')
+
     # 7.5
 
     if args.report_producer is True:
