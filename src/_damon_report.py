@@ -31,8 +31,10 @@ class Producer:
     report_type = None
     addr_start = None
     addr_end = None
+    freq = None
 
-    def __init__(self, state, report_type, addr_start=None, addr_end=None):
+    def __init__(self, state, report_type, addr_start=None, addr_end=None,
+                 freq=None):
         if not state in producer_states:
             raise Exception('unknown report producer state (%s)' % state)
         if state == producer_state_submit and \
@@ -45,11 +47,15 @@ class Producer:
                 addr_start is None or addr_end is None):
             raise Exception('invalid address range (%s, %s) for %s report type'
                             % (addr_start, addr_end, report_type))
+        if report_type == report_type_access and freq is None:
+            raise Exception('freq is unset for access report type')
 
         self.state = state
         self.report_type = report_type
         self.addr_start = _damo_fmt_str.text_to_bytes(addr_start)
         self.addr_end = _damo_fmt_str.text_to_bytes(addr_end)
+        if freq is not None:
+            self.freq = _damo_fmt_str.text_to_nr(freq)
 
     def to_str(self, raw):
         words = ['%s' % self.report_type]
@@ -57,6 +63,8 @@ class Producer:
             words.append('address [%s, %s)' % (
                 _damo_fmt_str.format_sz(self.addr_start, raw),
                 _damo_fmt_str.format_sz(self.addr_end, raw)))
+        elif self.report_type == report_type_access:
+            words.append('freq %d' % self.freq)
         if self.state == producer_state_on:
             words.append('enabled')
         elif self.state == producer_state_off:
@@ -70,6 +78,8 @@ class Producer:
         if self.addr_start is not None:
             kv['addr_start'] = _damo_fmt_str.format_sz(self.addr_start, raw)
             kv['addr_end'] = _damo_fmt_str.format_sz(self.addr_end, raw)
+        if self.report_type == report_type_access:
+            kv['freq'] = _damo_fmt_str.format_nr(self.freq, raw)
 
 def read_producers():
     return _damon_sysfs.current_report_producers()
